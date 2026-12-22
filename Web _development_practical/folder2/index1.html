@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 16px; }
+    form { display: grid; gap: 12px; padding: 20px; border: 1px solid #bbb; border-radius: 8px; }
+    input, select, button { padding: 9px; font: inherit; }
+    fieldset { border: 1px solid #bbb; border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #777; padding: 10px; text-align: left; }
+    th { background: #e9eef7; }
+  </style>
+</head>
+<body>
+  <h1>Student Registration Form</h1>
+  <form id="registrationForm">
+    <label for="name">Full Name</label>
+    <input id="name" name="name" type="text" placeholder="Enter your name" required>
+
+    <label for="email">Email Address</label>
+    <input id="email" name="email" type="email" placeholder="Enter your email" required>
+
+    <label for="phone">Phone Number</label>
+    <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" placeholder="10-digit phone number" required>
+
+    <label for="dob">Date of Birth</label>
+    <input id="dob" name="dob" type="date" required>
+
+    <fieldset>
+      <legend>Gender</legend>
+      <label><input type="radio" name="gender" value="Male" required> Male</label>
+      <label><input type="radio" name="gender" value="Female"> Female</label>
+      <label><input type="radio" name="gender" value="Other"> Other</label>
+    </fieldset>
+
+    <label for="course">Select Course</label>
+    <select id="course" name="course" required>
+      <option value="">Choose a course</option>
+      <option>BCA</option>
+      <option>B.Tech</option>
+      <option>B.Sc</option>
+      <option>MCA</option>
+    </select>
+
+    <button type="submit">Submit Registration</button>
+    <p id="formMessage" aria-live="polite"></p>
+  </form>
+
+  <h2>Registered Students (Sample Data)</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Roll Number</th><th>Course</th></tr></thead>
+    <tbody>
+      <tr><td>Rahul Sharma</td><td>101</td><td>BCA</td></tr>
+      <tr><td>Priya Verma</td><td>102</td><td>B.Tech</td></tr>
+      <tr><td>Aman Singh</td><td>103</td><td>B.Sc</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const studentName = document.getElementById("name").value.trim();
+      document.getElementById("formMessage").textContent =
+        "Thank you, " + studentName + "! Your form has been submitted (demo only).";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
